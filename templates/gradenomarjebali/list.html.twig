@@ -1,0 +1,27 @@
+<h2>List of Gardens</h2>
+<a href="{{ path('app_gradenomarjebali_create') }}">Create New</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Status</th>
+        <th>Visit Date</th>
+        <th>Actions</th>
+    </tr>
+    {% for garden in gardens %}
+        <tr>
+            <td>{{ garden.id }}</td>
+            <td>{{ garden.name }}</td>
+            <td>{{ garden.location }}</td>
+            <td>{{ garden.status ? 'Active' : 'Inactive' }}</td>
+            <td>{{ garden.visitdate|date('Y-m-d') }}</td>
+            <td>
+                <a href="{{ path('app_gradenomarjebali_details', {id: garden.id}) }}">View</a> |
+                <a href="{{ path('app_gradenomarjebali_update', {id: garden.id}) }}">Edit</a> |
+                <a href="{{ path('app_gradenomarjebali_delete', {id: garden.id}) }}">Delete</a>
+            </td>
+        </tr>
+    {% endfor %}
+</table>

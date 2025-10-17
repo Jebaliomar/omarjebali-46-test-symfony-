@@ -1,0 +1,8 @@
+<h2>{{ title }}</h2>
+<p><b>ID:</b> {{ garden.id }}</p>
+<p><b>Name:</b> {{ garden.name }}</p>
+<p><b>Location:</b> {{ garden.location }}</p>
+<p><b>Status:</b> {{ garden.status ? 'Active' : 'Inactive' }}</p>
+<p><b>Visit Date:</b> {{ garden.visitdate|date('Y-m-d') }}</p>
+
+<a href="{{ path('app_gradenomarjebali_list') }}">Back</a>
